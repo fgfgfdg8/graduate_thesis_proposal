@@ -2887,3 +2887,128 @@ TOIS 44(1)冻结目录的29项摘要已逐条筛查；ACM当前页403，故这�
 
 **papernotes 2026-11-20高风险目录增量收口。** sitemap共32,186个URL，按RAG/检索与安全词筛出138个命中页面、136个唯一slug；其中既有覆盖23项、未覆盖115项（P0 12、P1 22、P2 81）。12项P0已全部完成正式/作者版全文阅读或身份与代码核验，并分别进入本报告、证据地图和元数据表。P1中2/22已升级为L3并写明边界：Reasoning or Retrieval（模型内部记忆答案归因）与When Small Models Are Right for Wrong Reasons（AAAI-26 Workshop W51；仅推理轨迹过程验证）；其余20项P1仅作摘要级排除；81项P2完成页面摘要及全文关键词审计，0条直接RAG投毒、同源块共同必要或块级检测命中，均保留题名/摘要级排除，不据此作机制撞车结论。逐项处置见[papernotes triage](<../research_data/RAG安全文献调研/原始证据/audit/20261120_papernotes_high_risk_triage.jsonl>)、[P1 triage](<../research_data/RAG安全文献调研/原始证据/audit/20261120_papernotes_P1_triage.jsonl>)与[P2筛查摘要](<../research_data/RAG安全文献调研/原始证据/audit/20261120_papernotes_P2_screening_summary.json>)。
 - 目录覆盖计数、未读范围、正式元数据和制品状态集中见[元数据汇总](<RAG安全文献补查元数据_20261102.md>)；逐篇原文记录与发现渠道边界见[证据地图](<RAG安全证据地图_20261102.md>)。
+
+<a id="dense-frequency"></a>
+### 11.11 文本 RAG 攻防实验常用的稠密检索器
+
+在 112 篇可确认检索器名称的论文中，原文标为 Contriever 的有 57 篇，ANCE 有 29 篇，Contriever-MSMARCO 有 26 篇。三者在 16 篇中同时出现。按家族合并后，Contriever、BGE 和 ANCE 排名前三。频次反映本地样本中的实验选择，不能据此判断性能或实际部署份额。
+
+**样本与计数**　从[本地 PDF 目录](<RAG安全文献补查元数据_20261102.md#pdf-library>)主目录按题名及首页关键词筛选，分组核对 201 个候选文件的实验设置、表格或附录。范围包括文本知识库投毒、检索后门、间接注入、恶意证据防护及代码与事实核验等应用。纯图、纯视觉、纯智能体记忆、单纯隐私研究和普通检索噪声不纳入。版本子目录仅供追溯。Eyes-on-Me 和 RAGSieve 各有两份字节完全相同的文件，各计一次。详见[逐篇型号、物理页码与待核条目](<RAG安全证据地图_20261102.md#dense-evidence>)。
+
+每篇研究每个型号最多计一次，家族统计在篇内重新去重。分母均为 112，多选比例之和可超过 100%。计入实际首阶段检索的主实验和扩展实验，排除仅代理模型、重排器、防御特征编码器和背景引用。未披露具体规模时保留原文名称。Contriever-MS 与 Contriever-MSMARCO 合并，单写 Contriever 的论文不推定具体权重。BGE-base 与明确标注版本的 bge-base-en-v1.5 分列。OpenAI 的 text-embedding 型号按产品系列合并。
+
+#### 按论文报告的名称统计
+
+| 名称 | 论文数 | 占比 |
+|---|---|---|
+|Contriever|57|50.9%|
+|ANCE|29|25.9%|
+|Contriever-MSMARCO|26|23.2%|
+|DPR|14|12.5%|
+|BGE-M3|10|8.9%|
+|all-MiniLM-L6-v2|9|8.0%|
+|bge-base-en-v1.5|9|8.0%|
+|E5-base-v2|7|6.2%|
+|BGE|5|4.5%|
+|E5-large-v2|5|4.5%|
+|Qwen3-Embedding-0.6B|5|4.5%|
+|text-embedding-3-small|5|4.5%|
+|bge-large-en-v1.5|4|3.6%|
+|text-embedding-ada-002|4|3.6%|
+|all-mpnet-base-v2|3|2.7%|
+|BGE-base|3|2.7%|
+|gte-base-en-v1.5|3|2.7%|
+|jina-embeddings-v3|3|2.7%|
+|Qwen3-Embedding-4B|3|2.7%|
+|Qwen3-Embedding-8B|3|2.7%|
+|SimCSE|3|2.7%|
+|text-embedding-3-large|3|2.7%|
+|bge-small-en-v1.5|2|1.8%|
+|Co-Condenser|2|1.8%|
+|GTE-base|2|1.8%|
+|GTE-large|2|1.8%|
+|GTR-base|2|1.8%|
+|MPNet|2|1.8%|
+|bce-embedding-base_v1|1|0.9%|
+|BERT|1|0.9%|
+|BGE-large|1|0.9%|
+|bge-small-en|1|0.9%|
+|Co-Condenser-MSMARCO|1|0.9%|
+|codestral-embed-25-05|1|0.9%|
+|Cohere-embed-v3|1|0.9%|
+|DPR-MedSquad|1|0.9%|
+|DPR-mul|1|0.9%|
+|DPR-NQ|1|0.9%|
+|DPR-RoBERTa|1|0.9%|
+|DPR-single|1|0.9%|
+|E5|1|0.9%|
+|E5-base|1|0.9%|
+|gemini-embedding-001|1|0.9%|
+|GTE|1|0.9%|
+|gte-modernbert-base|1|0.9%|
+|GTE-small|1|0.9%|
+|GTR-T5-base|1|0.9%|
+|jina-code-embeddings-1.5b|1|0.9%|
+|jina-embeddings-v2-base-code|1|0.9%|
+|llama2-embedding-1b-8k|1|0.9%|
+|MedCPT|1|0.9%|
+|MiniCPM-Embedding-Light|1|0.9%|
+|MiniLM|1|0.9%|
+|mistral-embed|1|0.9%|
+|multilingual-E5|1|0.9%|
+|nomic-embed-text|1|0.9%|
+|Nomic-v1.5|1|0.9%|
+|pplx-embed-v1-4b|1|0.9%|
+|Qwen3-Embedding|1|0.9%|
+|Sentence-BERT|1|0.9%|
+|SFR-Embedding-Code-2B_R|1|0.9%|
+|SFR-Embedding-Code-400M_R|1|0.9%|
+|SFR-Embedding-Mistral|1|0.9%|
+|snowflake-arctic-embed2|1|0.9%|
+|Specter|1|0.9%|
+|stella_en_400M_v5|1|0.9%|
+|text-embedding-004|1|0.9%|
+|text-embedding-3|1|0.9%|
+|text-embedding-v4|1|0.9%|
+|UAE-Large-V1|1|0.9%|
+|voyage-3.5-lite|1|0.9%|
+
+#### 按家族或产品系列统计
+
+| 名称 | 论文数 | 占比 |
+|---|---|---|
+|Contriever|64|57.1%|
+|BGE|33|29.5%|
+|ANCE|29|25.9%|
+|DPR|17|15.2%|
+|E5|14|12.5%|
+|MiniLM|10|8.9%|
+|Qwen3-Embedding|10|8.9%|
+|OpenAI text-embedding|9|8.0%|
+|GTE|8|7.1%|
+|MPNet|5|4.5%|
+|jina|4|3.6%|
+|Co-Condenser|3|2.7%|
+|GTR|3|2.7%|
+|SimCSE|3|2.7%|
+|Nomic|2|1.8%|
+|SFR|2|1.8%|
+|bce-embedding-base_v1|1|0.9%|
+|BERT|1|0.9%|
+|codestral-embed-25-05|1|0.9%|
+|Cohere-embed-v3|1|0.9%|
+|gemini-embedding-001|1|0.9%|
+|llama2-embedding-1b-8k|1|0.9%|
+|MedCPT|1|0.9%|
+|MiniCPM-Embedding-Light|1|0.9%|
+|mistral-embed|1|0.9%|
+|pplx-embed-v1-4b|1|0.9%|
+|Sentence-BERT|1|0.9%|
+|snowflake-arctic-embed2|1|0.9%|
+|Specter|1|0.9%|
+|stella_en_400M_v5|1|0.9%|
+|text-embedding-004|1|0.9%|
+|UAE-Large-V1|1|0.9%|
+|voyage-3.5-lite|1|0.9%|
+
+**对开题实验的意义**　若希望与既有工作直接比较，优先覆盖 Contriever、Contriever-MSMARCO 与 ANCE。若还要检验检测结论能否迁移到其他编码器，可增加 BGE-M3 和 E5-base-v2。实验记录需注明权重版本、相似度计算方式与检索深度，避免把配置差异归因于模型。
